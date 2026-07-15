@@ -1,0 +1,607 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Cloud9Webbers - Bold Editorial Design System */
+/* Brand Colors: Teal (#00C9B7) → Deep Blue (#0066B3) Gradient */
+
+@layer base {
+  :root {
+    /* Pure light theme - bold and confident */
+    --background: 0 0% 100%;
+    --foreground: 220 25% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 25% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 25% 10%;
+
+    /* Brand Primary - Deep Blue from logo */
+    --primary: 205 100% 35%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Brand Accent - Teal/Cyan from logo */
+    --accent: 172 100% 39%;
+    --accent-foreground: 0 0% 100%;
+
+    --secondary: 220 15% 96%;
+    --secondary-foreground: 220 25% 10%;
+
+    --muted: 220 10% 94%;
+    --muted-foreground: 220 15% 45%;
+
+    --destructive: 0 60% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 15% 88%;
+    --input: 220 15% 88%;
+    --ring: 205 100% 35%;
+
+    --radius: 0.25rem;
+
+    /* Brand gradient colors */
+    --brand-teal: 172 100% 39%;
+    --brand-blue: 205 100% 35%;
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 220 25% 10%;
+    --sidebar-primary: 205 100% 35%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 15% 96%;
+    --sidebar-accent-foreground: 220 25% 10%;
+    --sidebar-border: 220 15% 88%;
+    --sidebar-ring: 205 100% 35%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1, "ss01" 1;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+
+  ::selection {
+    background-color: hsl(172 100% 39% / 0.2);
+    color: inherit;
+  }
+}
+
+@layer utilities {
+  /* Brand gradient - logo colors */
+  .brand-gradient {
+    background: linear-gradient(135deg, hsl(var(--brand-teal)) 0%, hsl(var(--brand-blue)) 100%);
+  }
+
+  .brand-gradient-text {
+    background: linear-gradient(135deg, hsl(var(--brand-teal)) 0%, hsl(var(--brand-blue)) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Brand accent line */
+  .brand-accent-line {
+    background: linear-gradient(90deg, hsl(var(--brand-teal)), hsl(var(--brand-blue)));
+  }
+
+  /* Bold display typography */
+  .display-xl {
+    font-size: clamp(3.5rem, 12vw, 10rem);
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    font-weight: 700;
+  }
+
+  .display-lg {
+    font-size: clamp(2.5rem, 8vw, 6rem);
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+    font-weight: 700;
+  }
+
+  .display-md {
+    font-size: clamp(2rem, 5vw, 4rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    font-weight: 600;
+  }
+
+  /* Text reveal animation */
+  .text-reveal-line {
+    overflow: hidden;
+  }
+
+  .text-reveal-line .line {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+
+  .text-reveal-line.animate .line {
+    animation: revealLine 0.8s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+  }
+
+  @keyframes revealLine {
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  /* Word reveal animation */
+  .word-reveal .word {
+    display: inline-block;
+    overflow: hidden;
+  }
+
+  .word-reveal .word-inner {
+    display: inline-block;
+    transform: translateY(100%);
+    opacity: 0;
+  }
+
+  .word-reveal.animate .word-inner {
+    animation: wordReveal 0.6s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+  }
+
+  @keyframes wordReveal {
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  /* Kinetic underline with brand gradient */
+  .kinetic-underline {
+    position: relative;
+    display: inline-block;
+  }
+
+  .kinetic-underline::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, hsl(var(--brand-teal)), hsl(var(--brand-blue)));
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .kinetic-underline:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  /* Editorial grid patterns */
+  .grid-editorial {
+    background-image: 
+      linear-gradient(to right, hsl(220 20% 92% / 0.5) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(220 20% 92% / 0.5) 1px, transparent 1px);
+    background-size: 120px 120px;
+  }
+
+  /* Subtle grain texture */
+  .grain {
+    position: relative;
+  }
+
+  .grain::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    opacity: 0.018;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Card with distort hover */
+  .card-distort {
+    transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .card-distort:hover {
+    transform: perspective(1000px) rotateY(-2deg) rotateX(2deg) scale(1.02);
+  }
+
+  /* Aggressive card lift with brand accent */
+  .card-aggressive {
+    position: relative;
+    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    border: 1px solid hsl(var(--border));
+  }
+
+  .card-aggressive::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, hsl(var(--brand-teal)), hsl(var(--brand-blue)));
+    transform: scaleX(0);
+    transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    transform-origin: left;
+  }
+
+  .card-aggressive:hover {
+    transform: translateY(-8px) translateX(-4px);
+    box-shadow: 
+      8px 8px 0 0 hsl(var(--foreground) / 0.08),
+      16px 16px 0 0 hsl(var(--foreground) / 0.04);
+  }
+
+  .card-aggressive:hover::after {
+    transform: scaleX(1);
+  }
+
+  /* Icon container with brand hover */
+  .icon-bold {
+    background: hsl(var(--foreground) / 0.04);
+    border: 1px solid hsl(var(--border));
+    transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .icon-bold:hover {
+    background: linear-gradient(135deg, hsl(var(--brand-teal) / 0.1), hsl(var(--brand-blue) / 0.1));
+    border-color: hsl(var(--brand-teal) / 0.3);
+  }
+
+  /* Dramatic section divider with brand gradient */
+  .divider-bold {
+    height: 1px;
+    background: linear-gradient(90deg, 
+      transparent 0%, 
+      hsl(var(--brand-teal) / 0.3) 30%, 
+      hsl(var(--brand-blue) / 0.5) 50%, 
+      hsl(var(--brand-teal) / 0.3) 70%, 
+      transparent 100%
+    );
+  }
+
+  /* Button aggressive with brand colors */
+  .btn-aggressive {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .btn-aggressive::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, hsl(var(--brand-teal)), hsl(var(--brand-blue)));
+    transform: translateY(101%);
+    transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .btn-aggressive:hover::before {
+    transform: translateY(0);
+  }
+
+  .btn-aggressive:hover {
+    color: hsl(var(--background));
+    border-color: transparent;
+  }
+
+  .btn-aggressive span {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Marquee animation */
+  .marquee {
+    display: flex;
+    animation: marquee 30s linear infinite;
+  }
+
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* Preloader animations */
+  .preloader-logo {
+    animation: preloaderLogo 1.5s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+  }
+
+  @keyframes preloaderLogo {
+    0% {
+      opacity: 0;
+      transform: scale(0.9);
+    }
+    40% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .preloader-exit {
+    animation: preloaderExit 0.6s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+  }
+
+  @keyframes preloaderExit {
+    0% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.1);
+    }
+  }
+
+  /* Project card cinematic hover */
+  .project-cinematic {
+    position: relative;
+  }
+
+  .project-cinematic .project-image {
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .project-cinematic:hover .project-image {
+    clip-path: inset(0 0 0 0);
+  }
+
+  .project-cinematic .project-accent {
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1) 0.2s;
+  }
+
+  .project-cinematic:hover .project-accent {
+    transform: scaleX(1);
+  }
+
+  /* Custom scrollbar with brand colors */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, hsl(var(--brand-teal)), hsl(var(--brand-blue)));
+    border-radius: 0;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--brand-blue));
+  }
+
+  /* Stagger children animations */
+  .stagger-children > * {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  .stagger-children.animate > *:nth-child(1) { animation: stagger-in 0.6s cubic-bezier(0.23, 1, 0.32, 1) 0.1s forwards; }
+  .stagger-children.animate > *:nth-child(2) { animation: stagger-in 0.6s cubic-bezier(0.23, 1, 0.32, 1) 0.2s forwards; }
+  .stagger-children.animate > *:nth-child(3) { animation: stagger-in 0.6s cubic-bezier(0.23, 1, 0.32, 1) 0.3s forwards; }
+  .stagger-children.animate > *:nth-child(4) { animation: stagger-in 0.6s cubic-bezier(0.23, 1, 0.32, 1) 0.4s forwards; }
+  .stagger-children.animate > *:nth-child(5) { animation: stagger-in 0.6s cubic-bezier(0.23, 1, 0.32, 1) 0.5s forwards; }
+  .stagger-children.animate > *:nth-child(6) { animation: stagger-in 0.6s cubic-bezier(0.23, 1, 0.32, 1) 0.6s forwards; }
+
+  @keyframes stagger-in {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Horizontal scroll container */
+  .horizontal-scroll-container {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .horizontal-scroll-container::-webkit-scrollbar {
+    display: none;
+  }
+
+  .horizontal-scroll-item {
+    scroll-snap-align: start;
+    flex-shrink: 0;
+  }
+
+  /* Premium service page utilities */
+  .service-card-premium {
+    position: relative;
+    transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .service-card-premium::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, hsl(var(--brand-teal)), hsl(var(--brand-blue)));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .service-card-premium:hover::before {
+    transform: scaleX(1);
+  }
+
+  .service-card-premium:hover {
+    transform: translateY(-4px);
+    box-shadow: 
+      0 20px 60px -15px hsl(172 100% 39% / 0.15),
+      0 10px 30px -10px hsl(205 100% 35% / 0.1);
+  }
+
+  /* Text gradient hover */
+  .text-gradient-hover {
+    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .text-gradient-hover:hover {
+    background: linear-gradient(135deg, hsl(var(--brand-teal)), hsl(var(--brand-blue)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Premium glow effect */
+  .glow-brand {
+    box-shadow: 0 0 40px -10px hsl(var(--brand-teal) / 0.4);
+  }
+
+  .glow-brand-hover:hover {
+    box-shadow: 0 0 60px -10px hsl(var(--brand-teal) / 0.5);
+  }
+
+  /* Smooth mask reveal */
+  .mask-reveal {
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .mask-reveal.revealed,
+  .group:hover .mask-reveal {
+    clip-path: inset(0 0 0 0);
+  }
+
+  /* Editorial number styling */
+  .editorial-number {
+    font-feature-settings: "tnum" 1;
+    letter-spacing: -0.05em;
+  }
+
+  /* Premium link underline */
+  .link-premium {
+    position: relative;
+  }
+
+  .link-premium::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, hsl(var(--brand-teal)), hsl(var(--brand-blue)));
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .link-premium:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  /* Floating animation */
+  @keyframes float-subtle {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    25% { transform: translateY(-8px) rotate(1deg); }
+    50% { transform: translateY(-4px) rotate(0deg); }
+    75% { transform: translateY(-10px) rotate(-1deg); }
+  }
+
+  .float-subtle {
+    animation: float-subtle 8s ease-in-out infinite;
+  }
+
+  /* Shimmer effect for premium buttons */
+  .shimmer-hover {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .shimmer-hover::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      hsl(0 0% 100% / 0.1),
+      transparent
+    );
+    transition: left 0.6s ease;
+  }
+
+  .shimmer-hover:hover::after {
+    left: 100%;
+  }
+
+  /* Flip Card Styles */
+  .flip-card-container {
+    height: 220px;
+    perspective: 1000px;
+    width: 100%;
+  }
+
+  .flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+    transform-style: preserve-3d;
+  }
+
+  .flip-card-container:hover .flip-card-inner {
+    transform: rotateY(180deg);
+  }
+
+  .flip-card-front,
+  .flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 0;
+    overflow: hidden;
+  }
+
+  .flip-card-front {
+    background-color: #fff;
+  }
+
+  .flip-card-back {
+    transform: rotateY(180deg);
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
